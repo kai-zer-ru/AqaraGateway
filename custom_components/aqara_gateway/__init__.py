@@ -202,13 +202,18 @@ class GatewayGenericDevice(Entity):
         self._unique_id = f"{self.device['mac']}_{self._attr}"
         self._name = (self.device['device_name'] + ' ' +
                         self._attr.replace('_', ' ').title())
-
-        self.entity_id = f"{DOMAIN}.{self._unique_id}"
-        self.entity_id = self.entity_id.replace(' ', '_').replace(':', '').lower()
+        self._attr_suggested_object_id = (
+            f"{self.device['mac']}_{self._attr}"
+            .replace(' ', '_')
+            .replace(':', '')
+            .lower()
+        )
 
     def debug(self, message: str):
         """ debug function """
-        self.gateway.debug(f"{self.entity_id} | {message}")
+        # entity_id is unset until the platform registers the entity.
+        label = self.entity_id or self._attr_suggested_object_id
+        self.gateway.debug(f"{label} | {message}")
 
     async def async_added_to_hass(self):
         """ added to hass """
@@ -246,6 +251,12 @@ class GatewayGenericDevice(Entity):
         """
         https://developers.home-assistant.io/docs/device_registry_index/
         """
+        def as_sw_version(value) -> str:
+            """Registry accepts only str. Empty stays empty, not the text None."""
+            if value is None or value == "":
+                return ""
+            return str(value)
+
         type_ = device['type']
         if type_ == 'gateway':
             return {
@@ -254,7 +265,7 @@ class GatewayGenericDevice(Entity):
                 'manufacturer': device.get('device_manufacturer', ""),
                 'model': device.get('model', ""),
                 'name': device.get('device_name', ""),
-                'sw_version': device.get('sw_version', ""),
+                'sw_version': as_sw_version(device.get('sw_version', "")),
                 'hw_version': device.get('hw_version', ""),
                 'serial_number': device.get('serial_number', "")
             }
@@ -265,7 +276,7 @@ class GatewayGenericDevice(Entity):
                 'manufacturer': device.get('device_manufacturer', ""),
                 'model': device.get('device_model', ""),
                 'name': device.get('device_name', ""),
-                'sw_version': device.get('model_ver', ""),
+                'sw_version': as_sw_version(device.get('model_ver', "")),
                 'via_device': (DOMAIN, self.gateway.device['mac'])
             }
         # ble and mesh
