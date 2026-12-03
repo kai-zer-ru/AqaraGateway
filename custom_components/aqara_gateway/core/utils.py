@@ -348,6 +348,31 @@ DEVICES = [{
         ['14.7.85', None, 'dynamic', None],
     ]
 }, {
+    # LED Bulb T2 RGB CCT: power 4.1.85, brightness 1.7.85 (%),
+    # color temp 1.9.85 (mired), colour 14.8.85 (xy packed), 14.165.85 colour mode (2 = xy)
+    'lumi.light.agl001': ["Aqara", "LED Bulb T2 (E26, RGB CCT)", ""],
+    'lumi.light.agl003': ["Aqara", "LED Bulb T2 (E27, RGB CCT)", ""],
+    'lumi.light.agl005': ["Aqara", "LED Bulb T2 (GU10, RGB CCT)", ""],
+    'lumi.light.agl007': ["Aqara", "LED Bulb T2 (GU10, RGB CCT)", ""],
+    'params': [
+        ['4.1.85', 'power_status', 'light', 'light'],
+        ['1.7.85', 'light_level', 'brightness', None],
+        ['1.9.85', 'colour_temperature', 'color_temp', None],
+        ['14.8.85', None, 'xy_color', None],
+        ['14.165.85', None, 'lumi_color_mode', None],
+    ]
+}, {
+    # LED Bulb T2 CCT (untested): same ids without colour
+    'lumi.light.agl002': ["Aqara", "LED Bulb T2 (E26, CCT)", ""],
+    'lumi.light.agl004': ["Aqara", "LED Bulb T2 (E27, CCT)", ""],
+    'lumi.light.agl006': ["Aqara", "LED Bulb T2 (GU10, CCT)", ""],
+    'lumi.light.agl008': ["Aqara", "LED Bulb T2 (GU10, CCT)", ""],
+    'params': [
+        ['4.1.85', 'power_status', 'light', 'light'],
+        ['1.7.85', 'light_level', 'brightness', None],
+        ['1.9.85', 'colour_temperature', 'color_temp', None],
+    ]
+}, {
     # light with brightness and color temp
     'lumi.light.cwacn1': ["Aqara", "0-10V Dimmer", "ZNTGMK12LM"],  # @miniknife88
     'lumi.light.cwjwcn01': ["Aqara", "Jiawen 0-12V Dimmer", "Z204"],  # @Kris
@@ -381,9 +406,6 @@ DEVICES = [{
 }, {
     # light with brightness and color temp
     'lumi.dimmer.rcbac1': ["Aqara", "RGBW LED Dimmer", "ZNDDMK11LM"],  # @Kris
-    'lumi.dimmer.acn005': ["Aqara", "RGBW LED Dimmer T1 (240W)", "AL010CNW03"],
-    'lumi.dimmer.acn004': ["Aqara", "RGBW LED Dimmer T1 (120W)", "AL010CNW02"],
-    'lumi.dimmer.acn003': ["Aqara", "RGBW LED Dimmer T1 (60W)", "AL010CNW01"],
     'lumi.dimmer.acn002': ["Aqara", "RGBW LED Dimmer T2 (24W)", ""],
     'lumi.dimmer.acn001': ["Aqara", "RGBW LED Dimmer T2", ""],
     'params': [
@@ -393,8 +415,8 @@ DEVICES = [{
         ['14.2.85', 'colour_temperature', 'color_temp', None],
         ['14.5.85', 'rgb_color', 'rgb_color', None],
         ['4.1.85', 'power_status', 'light', 'light'],
-        ['14.12.85', 'light_level', 'brightness', None],
-        ['14.16.85', 'colour_temperature', 'color_temp', None],
+        ['14.12.85', 'light_level', 'sub_brightness', None],
+        ['14.16.85', 'colour_temperature', 'sub_color_temp', None],
         ['4.2.85', 'power_status', 'sub light', 'light'],
         ['14.46.85', None, 'dual_color_temperature_mode', None],
         ['8.0.2022', None, 'ambilight', None],
@@ -419,6 +441,16 @@ DEVICES = [{
         ['8.0.2022', None, 'ambilight', None],
         ['8.0.2150', None, 'dynamic', None],
         ['14.163.85', None, 'music_mode', 'select'],
+    ]
+}, {
+    # Aqara LED Strip Driver T1 (single channel, CCT)
+    'lumi.dimmer.acn005': ["Aqara", "LED Strip Driver T1 (240W)", "ZNDDQDQ13LM"],
+    'lumi.dimmer.acn004': ["Aqara", "LED Strip Driver T1 (120W)", "ZNDDQDQ12LM"],
+    'lumi.dimmer.acn003': ["Aqara", "LED Strip Driver T1 (60W)", "ZNDDQDQ11LM"],
+    'params': [
+        ['4.1.85', 'power_status', 'light', 'light'],
+        ['1.7.85', 'light_level', 'brightness', None],
+        ['1.9.85', 'colour_temperature', 'color_temp', None],
     ]
 }, {
     # light with brightness and color temp
@@ -1108,12 +1140,12 @@ DEVICES_AIOT = [{
         ['4.1.85', 'channel_0', 'channel 1', 'switch'],
         ['4.2.85', 'channel_1', 'channel 2', 'switch'],
         ['4.3.85', 'channel_2', 'channel 3', 'switch'],
-        ['13.1.85', None, 'button_1', None],
-        ['13.2.85', None, 'button_2', None],
-        ['13.3.85', None, 'button_3', None],
-        ['13.5.85', None, 'button_both_12', None],
-        ['13.6.85', None, 'button_both_13', None],
-        ['13.7.85', None, 'button_both_23', None],
+        ['13.1.85', None, 'button_1', 'event'],
+        ['13.2.85', None, 'button_2', 'event'],
+        ['13.3.85', None, 'button_3', 'event'],
+        ['13.5.85', None, 'button_both_12', 'event'],
+        ['13.6.85', None, 'button_both_13', 'event'],
+        ['13.7.85', None, 'button_both_23', 'event'],
         [None, None, 'switch', 'binary_sensor'],
     ]
 }, {
@@ -1140,7 +1172,7 @@ DEVICES_AIOT = [{
         ['0.12.85', 'load_power', 'power', 'sensor'],
         ['0.13.85', None, 'consumption', 'sensor'],
         ['4.1.85', 'channel_0', 'channel 1', 'switch'],
-        ['13.21.85', None, 'button_1', None],
+        ['13.21.85', None, 'button_1', 'event'],
         [None, None, 'switch', 'binary_sensor'],
     ]
 }, {
@@ -1164,8 +1196,8 @@ DEVICES_AIOT = [{
         ['0.13.85', None, 'consumption', 'sensor'],
         ['4.1.85', 'channel_0', 'channel 1', 'switch'],
         ['4.2.85', 'channel_1', 'channel 2', 'switch'],
-        ['13.21.85', None, 'button_1', None],
-        ['13.22.85', None, 'button_2', None],
+        ['13.21.85', None, 'button_1', 'event'],
+        ['13.22.85', None, 'button_2', 'event'],
         [None, None, 'switch', 'binary_sensor'],
     ]
 }, {
@@ -1193,9 +1225,27 @@ DEVICES_AIOT = [{
         ['4.1.85', 'channel_0', 'channel 1', 'switch'],
         ['4.2.85', 'channel_1', 'channel 2', 'switch'],
         ['4.3.85', 'channel_2', 'channel 3', 'switch'],
-        ['13.21.85', None, 'button_1', None],
-        ['13.22.85', None, 'button_2', None],
-        ['13.23.85', None, 'button_3', None],
+        ['13.21.85', None, 'button_1', 'event'],
+        ['13.22.85', None, 'button_2', 'event'],
+        ['13.23.85', None, 'button_3', 'event'],
+        [None, None, 'switch', 'binary_sensor'],
+    ]
+}, {
+    # Aqara Scene Panel S100 (Zigbee side of the panel)
+    'lumi.switch.acn067': ["Aqara", "Scene Panel S100", ""],
+    'params': [
+        ['0.12.85', 'load_power', 'power', 'sensor'],
+        ['0.13.85', None, 'consumption', 'sensor'],
+        ['0.3.85', 'illumination', 'illuminance', 'sensor'],
+        ['4.1.85', 'channel_0', 'channel 1', 'switch'],
+        ['4.2.85', 'channel_1', 'channel 2', 'switch'],
+        ['4.3.85', 'channel_2', 'channel 3', 'switch'],
+        ['13.21.85', None, 'button_1', 'event'],
+        ['13.22.85', None, 'button_2', 'event'],
+        ['13.23.85', None, 'button_3', 'event'],
+        ['13.24.85', None, 'button_4', 'event'],
+        ['13.25.85', None, 'button_5', 'event'],
+        ['13.26.85', None, 'button_6', 'event'],
         [None, None, 'switch', 'binary_sensor'],
     ]
 }, {
@@ -1208,11 +1258,11 @@ DEVICES_AIOT = [{
         ['4.1.85', 'channel_0', 'channel 1', 'switch'],
         ['4.2.85', 'channel_1', 'channel 2', 'switch'],
         ['4.3.85', 'channel_2', 'channel 3', 'switch'],
-        ['13.1.85', None, 'button', None],
-        ['13.21.85', None, 'button_1', None],
-        ['13.22.85', None, 'button_2', None],
-        ['13.23.85', None, 'button_3', None],
-        ['13.24.85', None, 'button_4', None],
+        ['13.1.85', None, 'slider_button', 'event'],
+        ['13.21.85', None, 'button_1', 'event'],
+        ['13.22.85', None, 'button_2', 'event'],
+        ['13.23.85', None, 'button_3', 'event'],
+        ['13.24.85', None, 'button_4', 'event'],
         [None, None, 'switch', 'binary_sensor'],
     ]
 }, {
@@ -1224,10 +1274,10 @@ DEVICES_AIOT = [{
         ['4.1.85', 'channel_0', 'channel 1', 'switch'],
         ['4.2.85', 'channel_1', 'channel 2', 'switch'],
         ['4.3.85', 'channel_2', 'channel 3', 'switch'],
-        ['13.21.85', None, 'button_1', None],
-        ['13.22.85', None, 'button_2', None],
-        ['13.23.85', None, 'button_3', None],
-        ['13.24.85', None, 'button_4', None],
+        ['13.21.85', None, 'button_1', 'event'],
+        ['13.22.85', None, 'button_2', 'event'],
+        ['13.23.85', None, 'button_3', 'event'],
+        ['13.24.85', None, 'button_4', 'event'],
         [None, None, 'switch', 'binary_sensor'],
     ]
 }, {
@@ -1548,6 +1598,7 @@ DEVICES_AIOT = [{
         ['1.7.85', 'light_level', 'brightness', None],
         ['1.9.85', 'colour_temperature', 'color_temp', None],
         ['4.1.85', 'power_status', 'light', 'light'],
+        ['4.27.85', None, 'night_light', 'switch'],
         ['4.21.85', 'power_status', 'power', None],
         ['0.1.85', None, 'current_temperature', None],
         ['1.8.85', None, 'target_temperature', None],
